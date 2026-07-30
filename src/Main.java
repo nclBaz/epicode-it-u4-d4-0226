@@ -1,0 +1,79 @@
+import entities.Customer;
+import entities.Driver;
+import entities.User;
+
+import java.util.ArrayList;
+import java.util.Random;
+
+public class Main {
+
+	private static final String[] NOMI = {
+			"Giovanni", "Giacomo", "Marco", "Luca", "Andrea", "Francesca", "Chiara", "Sara",
+			"Alessandro", "Matteo", "Elena", "Giulia", "Davide", "Simone", "Federica", "Martina",
+			"Riccardo", "Paolo", "Valentina", "Silvia"
+	};
+
+	private static final String[] COGNOMI = {
+			"Storti", "Poretti", "Rossi", "Bianchi", "Verdi", "Colombo", "Ferrari", "Romano",
+			"Ricci", "Marino", "Greco", "Bruno", "Gallo", "Conti", "De Luca", "Costa",
+			"Giordano", "Mancini", "Rizzo", "Lombardi"
+	};
+
+	private static final Random RANDOM = new Random();
+
+	public static void main(String[] args) {
+		// ************************************** ARRAY LIST ******************************************
+		ArrayList<User> utenti = new ArrayList<>();
+//
+//		System.out.println("La lista è vuota? " + utenti.isEmpty());
+
+		// Genero 100 utenti casuali, mescolando entities.Customer e entities.Driver
+		for (int i = 0; i < 100; i++) {
+			String nome = NOMI[RANDOM.nextInt(NOMI.length)];
+			String cognome = COGNOMI[RANDOM.nextInt(COGNOMI.length)];
+			String email = (nome + "." + cognome + i + "@example.com").toLowerCase();
+			String password = "pass" + (10000 + RANDOM.nextInt(90000)); // sempre >= 8 caratteri
+			int eta = RANDOM.nextInt(0, 99); // età tra 0 e 99
+
+			if (RANDOM.nextBoolean()) {
+				String creditCardNumber = String.valueOf(1000000000000000L + (long) (RANDOM.nextDouble() * 8999999999999999L));
+				utenti.add(new Customer(nome, cognome, email, password, eta, creditCardNumber));
+			} else {
+				String licenseNumber = "LIC" + (100000 + RANDOM.nextInt(900000));
+				utenti.add(new Driver(nome, cognome, email, password, eta, licenseNumber));
+			}
+		}
+
+//		System.out.println(utenti);
+//		System.out.println("Totale utenti generati: " + utenti.size()); // size() restituisce il numero di elementi contenuti nella lista
+//
+//		System.out.println("La lista è vuota? " + utenti.isEmpty()); // Torna true se la lista è vuota, false altrimenti
+//
+//		if (utenti.isEmpty()) System.out.println("La lista è vuota");
+//		else System.out.println("La lista non è vuota");
+
+		User primoUtente = utenti.get(0); // get restituisce un elemento in una specifica posizione della lista
+		System.out.println(primoUtente);
+		User secondoUtente = utenti.get(1);
+//		System.out.println(secondoUtente);
+//		System.out.println(utenti.getFirst()); // uguale a fare utenti.get(0);
+//		System.out.println(utenti.getLast()); // uguale a fare utenti.get(99) oppure utenti.get(utenti.size() - 1);
+
+		// set sostituisce/sovrascrive uno specifico elemento della lista
+		utenti.set(0, new Customer("Aldo", "Baglio", "aldo@gmail.com", "123456789", 20, "1234567812345678"));
+
+//		System.out.println(utenti);
+
+		System.out.println("L'utente " + primoUtente + " è già nella lista?");
+		System.out.println(utenti.contains(primoUtente)); // contains torna un booleano che mi dice se un certo elemento è presente nella lista o meno
+
+		User ultimoUtente = utenti.getLast();
+
+		utenti.remove(ultimoUtente); // Remove permette di rimuovere un elemento o specificando l'elemento preciso
+		User utenteRimosso = utenti.remove(55); // oppure specificandone l'indice
+
+		System.out.println("Totale utenti: " + utenti.size());
+
+	}
+
+}
