@@ -74,6 +74,36 @@ public class Main {
 
 		System.out.println("Totale utenti: " + utenti.size());
 
+
+		ArrayList<Driver> drivers = new ArrayList<>();
+		drivers.add(new Driver("Giacomo", "Poretti", "giacomo@gmail.com", "123456780", 20, "12j3oojs"));
+		drivers.add(new Driver("Giovanni", "Storti", "giova@gmail.com", "123456780", 20, "zxcxzcxzcxz"));
+
+		System.out.println(drivers);
+
+		utenti.addAll(drivers); // A partire da un'altra lista/set/queue la prende e aggiunge tutti gli elementi alla lista utenti
+		System.out.println("Totale utenti: " + utenti.size());
+
+		utenti.removeAll(drivers);
+		System.out.println("Totale utenti: " + utenti.size());
+
+//		utenti.clear();
+//		System.out.println("Totale utenti: " + utenti.size());
+
+		// ************************************************ LAMBDA FUNCTIONS *****************************************
+//
+//		utenti.forEach(user -> {
+//			System.out.println(user.getNomeCompleto());
+//			System.out.println(user.getEmail());
+//		});
+
+		utenti.forEach(user -> System.out.println(user));
+		// utenti.forEach(System.out::println); Sintassi equivalente alla riga precedente ma più compatta
+
+		utenti.removeIf(user -> user.eMaggiorenne()); // Rimuove tutti quelli che hanno l'età >=18
+
+		System.out.println("Totale utenti: " + utenti.size());
+
 	}
 
 }
