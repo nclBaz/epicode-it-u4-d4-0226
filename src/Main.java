@@ -3,6 +3,7 @@ import entities.Driver;
 import entities.User;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class Main {
@@ -100,9 +101,44 @@ public class Main {
 		utenti.forEach(user -> System.out.println(user));
 		// utenti.forEach(System.out::println); Sintassi equivalente alla riga precedente ma più compatta
 
-		utenti.removeIf(user -> user.eMaggiorenne()); // Rimuove tutti quelli che hanno l'età >=18
+		// utenti.removeIf(user -> user.eMaggiorenne()); // Rimuove tutti quelli che hanno l'età >=18
 
 		System.out.println("Totale utenti: " + utenti.size());
+
+		// ************************************************ STREAMS - OPERAZIONI INTERMEDIE *****************************************
+
+//		Stream<User> stream = utenti.stream().filter(user -> user.getAge() >= 80 && user.getName().equals("Giacomo"));
+//		// <-- FILTER NON TORNA UNA LISTA TORNA UNO STREAM
+//		// Posso comunque stamparne il contenuto, basta fare un foreach
+//		stream.forEach(user -> System.out.println(user));
+//
+//
+//		Stream<String> stream1 = utenti.stream().map(user -> user.getEmail());
+//		stream1.forEach(email -> System.out.println(email));
+//
+//
+//		Stream<String> nomiMaggiorenni = utenti.stream()
+//				.filter(user -> user.getAge() > 17)
+//				.map(user -> user.getNomeCompleto())
+//				.filter(nomeCompleto -> nomeCompleto.contains("Giacomo"));
+//
+//		nomiMaggiorenni.forEach(nomeCompleto -> System.out.println(nomeCompleto));
+
+
+		// ************************************************ STREAMS - OPERAZIONI TERMINALI *****************************************
+
+		boolean test = utenti.stream().anyMatch(user -> user.getAge() > 90); // Esiste almeno un utente con età > 90?
+		System.out.println(test);
+
+		boolean test2 = utenti.stream().allMatch(user -> user.getAge() > 90); // Sono tutti con più di 90 anni?
+		System.out.println(test2);
+
+		List<String> giacomiMaggiorenni = utenti.stream()
+				.filter(user -> user.getAge() > 17)
+				.map(user -> user.getNomeCompleto())
+				.filter(nomeCompleto -> nomeCompleto.contains("Giacomo"))
+				.toList(); // <- Il modo per ottenere a partire da uno stream, una vera e propria lista è usare il metodo terminale TO LIST!
+
 
 	}
 
