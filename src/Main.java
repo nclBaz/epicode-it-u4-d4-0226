@@ -2,6 +2,7 @@ import entities.Customer;
 import entities.Driver;
 import entities.User;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -140,6 +141,22 @@ public class Main {
 				.toList(); // <- Il modo per ottenere a partire da uno stream, una vera e propria lista è usare il metodo terminale TO LIST!
 
 
+		// ************************************************ DATE *****************************************
+		LocalDate today = LocalDate.now();
+		System.out.println(today);
+
+		LocalDate tomorrow = today.plusDays(1);
+
+		System.out.println(today.plusDays(1));
+		System.out.println(today.plusYears(1));
+
+
+		System.out.println(today.isAfter(tomorrow));
+		System.out.println(tomorrow.isAfter(today));
+		System.out.println(today.isBefore(tomorrow));
+
+		LocalDate birthDay = LocalDate.of(1990, 1, 20);
+		System.out.println(birthDay);
 	}
 
 }
